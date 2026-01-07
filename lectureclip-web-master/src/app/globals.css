@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: rgb(255 255 255);
+  --foreground: rgb(23 23 23);
+  --card: rgb(255 255 255);
+  --card-foreground: rgb(23 23 23);
+  --popover: rgb(255 255 255);
+  --popover-foreground: rgb(23 23 23);
+  --primary: rgb(13 71 161);
+  --primary-foreground: rgb(251 251 251);
+  --secondary: rgb(247 247 247);
+  --secondary-foreground: rgb(13 71 161);
+  --muted: rgb(247 247 247);
+  --muted-foreground: rgb(102 102 102);
+  --accent: rgb(247 247 247);
+  --accent-foreground: rgb(13 71 161);
+  --destructive: rgb(177 36 36);
+  --border: rgb(229 231 235);
+  --input: rgb(229 231 235);
+  --ring: rgb(59 130 246);
+  --chart-1: rgb(59 130 246);
+  --chart-2: rgb(34 197 94);
+  --chart-3: rgb(139 92 246);
+  --chart-4: rgb(249 115 22);
+  --chart-5: rgb(236 72 153);
+  --sidebar: rgb(251 251 251);
+  --sidebar-foreground: rgb(23 23 23);
+  --sidebar-primary: rgb(13 71 161);
+  --sidebar-primary-foreground: rgb(251 251 251);
+  --sidebar-accent: rgb(247 247 247);
+  --sidebar-accent-foreground: rgb(13 71 161);
+  --sidebar-border: rgb(229 231 235);
+  --sidebar-ring: rgb(59 130 246);
+}
+/* El contenedor principal del viewer a 100% y en columna */
+#react-doc-viewer {
+  height: 100% !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* La barra de cabecera y el nombre ocupan su alto natural */
+#react-doc-viewer [data-testid="header-bar"],
+#react-doc-viewer [data-testid="file-name"] {
+  flex: 0 0 auto !important;
+}
+
+/* El contenedor donde vive el iframe: que se estire */
+#react-doc-viewer #proxy-renderer {
+  flex: 1 1 auto !important;
+  height: 100% !important; /* ← sobreescribe el inline `height: max-content` */
+  min-height: 0 !important;
+}
+
+/* Renderer específico del docx */
+#msdoc-renderer {
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* Y el iframe de Office, a 100% del alto disponible */
+#msdoc-iframe {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.dark {
+  --background: rgb(23 23 23);
+  --foreground: rgb(251 251 251);
+  --card: rgb(39 39 42);
+  --card-foreground: rgb(251 251 251);
+  --popover: rgb(39 39 42);
+  --popover-foreground: rgb(251 251 251);
+  --primary: rgb(96 165 250);
+  --primary-foreground: rgb(251 251 251);
+  --secondary: rgb(39 39 42);
+  --secondary-foreground: rgb(251 251 251);
+  --muted: rgb(63 63 70);
+  --muted-foreground: rgb(143 144 148);
+  --accent: rgb(96 165 250);
+  --accent-foreground: rgb(251 251 251);
+  --destructive: rgb(248 113 113);
+  --border: rgba(255 255 255 / 0.1);
+  --input: rgba(255 255 255 / 0.15);
+  --ring: rgb(96 165 250);
+  --chart-1: rgb(34 197 94);
+  --chart-2: rgb(139 92 246);
+  --chart-3: rgb(236 72 153);
+  --chart-4: rgb(249 115 22);
+  --chart-5: rgb(96 165 250);
+  --sidebar: rgb(39 39 42);
+  --sidebar-foreground: rgb(251 251 251);
+  --sidebar-primary: rgb(96 165 250);
+  --sidebar-primary-foreground: rgb(251 251 251);
+  --sidebar-accent: rgb(96 165 250);
+  --sidebar-accent-foreground: rgb(23 23 23);
+  --sidebar-border: rgba(255 255 255 / 0.1);
+  --sidebar-ring: rgb(96 165 250);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

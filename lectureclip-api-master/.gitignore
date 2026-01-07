@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Virtual environments
+env/
+venv/
+ENV/
+.venv/
+.Python
+env.yaml
+/app/logs
+/app/__pycache__
+# Env
+.env
+*.env
+/app/processors/__pycache__
+
+# Tools
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# IDEs
+.idea/
+.vscode/
+.DS_Store
